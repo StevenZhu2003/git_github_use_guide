@@ -1,0 +1,18 @@
+\newcommand{\reportlogoimage}[3]{%
+  \includegraphics[trim={#1},clip,height=#2,width=#3,keepaspectratio]{\reportlogo}}
+\newcommand{\reportlogomark}[2]{%
+  \IfFileExists{\reportlogo}{\expandafter\reportlogoimage\expandafter{\reportlogotrim}{#1}{#2}}{%
+    \PackageError{reportstyle}{Official logo file not found: \reportlogo}{Set \string\logofile\space to the original official asset.}}}
+\newcommand{\reportpagestyle}{%
+  \fancyhf{}
+  \fancyhead[L]{\parbox[b]{0.65\textwidth}{\raggedright\sffamily\fontsize{8}{10}\selectfont\color{ReportMuted}\@moduleheader}}
+  \fancyhead[R]{\raisebox{\ifreportroundlogo-2.6mm\else0pt\fi}{\reportlogomark{\reportheaderlogoheight}{\reportheaderlogomaxwidth}}}
+  \fancyfoot[L]{\sffamily\fontsize{8}{10}\selectfont\color{ReportMuted}\reportinstitution}
+  \fancyfoot[R]{\sffamily\small\color{ReportInk}\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.25pt}}
+\pagestyle{fancy}
+\reportpagestyle
+\fancypagestyle{plain}{\reportpagestyle}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ReportRule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{ReportRule}\leaders\hrule height \footrulewidth\hfill}}

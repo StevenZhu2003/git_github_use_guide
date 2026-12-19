@@ -1,0 +1,354 @@
+\documentclass[12pt]{article}
+\usepackage{reportstyle}
+\input{config/report.tex}
+
+\usepackage{enumitem}
+\usepackage{cleveref}
+\usepackage{listings}
+
+\usepackage{sourcecodepro}
+
+\lstdefinelanguage{Gitbash}{
+  language=bash,
+  alsoletter={-},
+  morekeywords=[2]{
+    git, init, clone, add, commit, push, pull,
+    fetch, merge, rebase, checkout, switch,
+    branch, status, log, diff, reset, restore,
+    remote, stash, tag, config, set-url
+  }
+}
+
+\lstset{
+  basicstyle=\small\ttfamily,
+  language=Gitbash,
+  keywordstyle=[2]\bfseries
+}
+
+\begin{document}
+
+\graphicspath{{./figures/}}
+
+\maketitle
+
+\ifreportcontents
+  \pagenumbering{roman} % Contents uses lowercase Roman numerals.
+  \tableofcontents
+  \clearpage
+\fi
+
+\pagenumbering{arabic} % Main text starts at page 1.
+
+\section{Introduction to Git}
+
+Git, developed by Linus Torvalds (who also created the Linux kernel), is a distributed version control system. It was initially developed in 2005 after the withdrawal of free access to BitKeeper, a commercial version control system previously used by the Linux kernel development community. Thanks to its innovative design, efficiency, and free and open-source nature, Git subsequently became the world's most widely used version control system.
+
+In this document, I'll quickly go through the use of Git, and how to benifite from using it with GitHub within a group.
+
+\section{Using Git}
+
+\subsection{Installation}
+
+To use Git, you must install it first. For Windows users, follow the following guide to install it on your Windows machine:
+
+\begin{enumerate}
+  \item You should download Git from their official website: \href{https://git-scm.com/install/windows}{https://git-scm.com/install/windows}, choose \verb|x64| if you are using Intel/AMD CPU, or \verb|ARM64| otherwise.
+  \item Double click on the donwloaded executable file, a window lookes like \cref{fig:git1} will pop up. Click \textit{Next} button \textbf{until it ask you to select the default editor}.
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{git1.png}
+    \caption{Installation window of Git}
+    \label{fig:git1}
+  \end{figure}
+  \item Stopping at the window shown in \cref{fig:git2}, the default editor is Vim, a lightweight, terminal-based text editor with a relatively steep learning curve for beginners. Therefore, if you have installed Visual Studio Code, I recommand changing it to VScode (as shown in the figure), to make your life easier, and then click \textit{Next}.
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{git2.png}
+    \caption{Changing the default editor to VScode}
+    \label{fig:git2}
+  \end{figure}
+  \item The next page asked you to set the default name of the initial branch, and Git uses \verb|master| by default. Nowadays, people prefers \verb|main| as the initial branch name compared to \verb|master| and thus we want to override it. Select the second option, and type in main, as shown in \cref{fig:git3}.
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{git3.png}
+    \caption{Changing the default initial branch name}
+    \label{fig:git3}
+  \end{figure}
+  \item Click \textit{Next} all the way until the end, and then let Git install itself.
+  \end{enumerate}
+
+\subsection{Initialising Git}
+
+As most of the software usually have a Graphic User Interface (GUI), Git uses Command-Line Interface (CLI), which feels wired at the begining. To use Git, instead of opening a window and click on the buttons, you need to open up a terminal (in some way) and type commands in it, but luckily there's not that many commands you really need to memorise.
+
+If this is your first time to use Git, there's some initialisation work that needs to be done before you could actually use it. You need to first set your name and email with the two commands below:
+\begin{lstlisting}
+git config --global user.name "Your_Name"
+git config --global user.email "your_email@example.com"
+\end{lstlisting}
+Note that Git does not really check if your email is a real one, so putting anything rubbish would work, but is not recommanded especially if you are working in a group. Also if you made a mistake, just simply run the correct command again, the second run will overwrite the first run. After doing so, you are now ready to use Git to manage your work.
+
+\subsection{Basic Git functionalities}
+
+Git itself is very complex, you could find a complete documentation on Git at \href{https://git-scm.com/docs}{https://git-scm.com/docs}. In this guide, we'll look at some specific functions.
+
+\subsubsection{Repository related commands}
+
+\begin{description}
+  \item[init] \verb|init| is always the first step you need to run in a folder you will be coding in, the command is as follow. After calling it, Git will create a hidden folder named \verb|.Git|, it is called a \textit{repository}, or \textit{repo} in short.
+  \begin{lstlisting}
+    git init
+  \end{lstlisting}
+  \item[add] \verb|add| is one of the most commonly used functions in Git. Git will keep monitoring what files have been modified since last add (or commit). By running the following command, you can either add all files that have been modified (first one), or a specific file that have been modified, to an interal area called staging area.
+  \begin{lstlisting}
+    git add .
+    git add <a_specific_file>
+  \end{lstlisting}
+  \item[commit] \verb|commit| is used together with \verb|add|. \verb|add| adds your files into the staging area, and \verb|commit| will then copy the file into the repo. By running commit, your file is formally recorded by Git, and allows you to restore to this specific version any time in the future. The command is as follow, and when you do commit, it will generate a \textit{commit hash} that you could use to restore.
+  \begin{lstlisting}
+    git commit -m "Your_commit_message_here"
+  \end{lstlisting}
+\end{description}
+
+\subsubsection{Branch and tag related commands}
+
+Branch is one of the most important thing to understand, especially working in a team. When you initialize a repo, it will create a branch named \verb|main|. The \verb|main| branch is the most improtant branch that contains fully tested, up-to-date code, while other under development modules, developed but not tested modules, and other modules that are not ready to be published should all be kept in branches.
+
+\begin{description}
+  \item[branch] The \verb|branch| command have generally two functions, the first command shows all the local branches, and the second command creates a local branch of a specific name based on the current commit but do not switch to the created branch.
+  \begin{lstlisting}
+    git branch
+    git branch <new_branch_name>
+  \end{lstlisting}
+  \item[tag] \verb|tag| is a name that points to a certain commit. A tag could either be a lightweited tag (only a name), or an annotated tag that allows you to add a message to it. The command to create a tag are as follow.
+  \begin{lstlisting}
+    git tag <tag_name>
+    git tag -a <tag_name> -m "your_message_here"
+  \end{lstlisting}
+  \item[checkout] \verb|checkout| is the command that does the switch action from one branch to another. The first command will switch to the specific branch, and the second command will create a new branch, and switch to it.
+  Notice that \verb|checkout| also allows you to switch to a certain commit, or a tag, by using the commit hash, as shown below.
+  \begin{lstlisting}
+    git checkout <target_branch>
+    git checkout -b <new_branch_name>
+    git checkout <tag_name>
+    git checkout <commit_hash>
+  \end{lstlisting}
+  \item[merge] \verb|merge| is the command that combines two branch. By running the following command to merge a specific branch to the branch you are in. When merging two branches, you might notice that there will be some conflicts, resolve all conflicts before you apply the merge.
+  \begin{lstlisting}
+    git merge <branch_to_merge>
+  \end{lstlisting}
+\end{description}
+
+\subsubsection{Information related commands}
+
+\begin{description}
+  \item[status] \verb|status| command will list the current branch you are in, files in the staging area, modified files that are currently not added to staging area, and untracted files (newly created files that are not in the Git history). The use of the command is shown as follow.
+  \begin{lstlisting}
+    git status
+  \end{lstlisting} 
+  \item[log] \verb|log| is a very powerful command that lists the commit in the history. You could either let it display all commit histories in detail (first one), or each commit within a line (second one), and even make them into a simple graph (thrid one). The \verb|all| parameter allows you to see the histories from all branches (fourth one), and the \verb|decorate| parameter adds the branch and tag names to the history (fifth one). If you are only interested in the latest commits, you could use parameter to control the number of histories to display (sixth one). A common combination is shown as the seventh one.
+  \begin{lstlisting}
+    git log
+    git log --oneline
+    git log --graph
+    git log --all
+    git log --decorate
+    git log -<number_of_commits>
+    git log --oneline --graph --all --decorate
+  \end{lstlisting}
+\end{description}
+
+\section{Introduction to GitHub}
+
+GitHub, as its name suggests, is closely associated with Git. Within the Git version control system introduced in the previous section, GitHub acts as a hosting platform for online repositories, or more precisely, \textit{remote repositories}. Besides GitHub, many other platforms offer similar services, including GitLab (which offers an open-source edition and can be self-hosted by organisations), SourceForge (a long-established platform dating back to before the Git era), and many others.
+
+\section{Using GitHub}
+
+\subsection{Creating remote repo}
+
+To use GitHub, you must first create an account on GitHub by going to their website: \href{https://github.com/}{https://github.com/}, or login if you already have one. Then you need to create a GitHub repo as the remote repo by clicking on the plus symbol on the upper right corner, and choose \textit{New repository}, as shown in \cref{fig:github1}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{github1.png}
+  \caption{Creating remote repository on GitHub}
+  \label{fig:github1}
+\end{figure}
+
+You will then be directed to a page that allows you to setup your remote repo, usually we just set 3 things.
+\begin{enumerate}
+  \item Give it a sensible name that matches the project you are working on
+  \item Set it to either public or private. A \textit{private} repo gives access to only you and other project contributors. On the other hand, a \textit{public} repo give access to anyone accessing GitHub (even a guest that does not have an account).
+  \item Choose a proper license if you are planing to open source your work, while choosing a license is extremely important for an open-source project, it is not part of the scope for this document.
+\end{enumerate}
+
+Finally, click the \textit{Create repository}, you will then be re-directed to the newly created remote repo. Depending on whether you have chosen to add a license file, it could be either an empty or a non-empty repo.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{github2.png}
+  \caption{Setting up your remote repository}
+  \label{fig:github2}
+\end{figure}
+
+For an empty repo, click the \textit{https} option to access your remote repo with https protocol. Then click the copy symbol to copy the URL, you will need the URL in the next step. This is shown in \cref{fig:github3}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{github3.png}
+  \caption{Getting the URL of the repo}
+  \label{fig:github3}
+\end{figure}
+
+For a non-empty repo, click the green \textit{Code} button, then click \textit{https} and click the copy symbol to get the URL for the repo. This is shown in \cref{fig:github4}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{github4.png}
+  \caption{Getting URL for a non-empty repo}
+  \label{fig:github4}
+\end{figure}
+
+\subsection{Extending Git to Remote Repositories}
+
+To work properly with remote repositories, some more commands will be introduced here:
+
+\begin{description}
+  \item[remote] The \verb|remote| command is the command to link your local repo and the remote repo together. You could use it to link a remote repo with the URL (first one), change the repo URL (the second one), and check the URL this repo is currently linked to (third one). For any local repository, the link step only need to be done once, unless you decided to change the URL for some reason (e.g. porting from GitHub to GitLab).
+  \begin{lstlisting}
+    git remote add origin <repo_url>
+    git remote set-url origin <new_repo_url>
+    git remote -v
+  \end{lstlisting}
+  \item[clone] The \verb|clone| command is to download a remote repo to the local folder of the same name as the repo (by default) in the folder where the command is executed. You could override the folder by specifing it yourself (first one). For a large repo with lots of commits, and if you are only interested in those recent commits, then you could specify the number of commits to be cloned, such way is termed \textit{shallow clone} (second one). Cloning a repo is the standard way when you join a group project that has a non-empty repo.
+  \begin{lstlisting}
+    git clone <repo_url> <optional_path_for_repo>
+    git clone --depth=<number_of_commits> <repo_url>
+  \end{lstlisting}
+  \item[push] The \verb|push| command uploades all your local commits since last push to the remote repo. On first push of a branch or to push a tag, you need to specify the branch or tag name (first one), while starting from the second push within the same branch, you don't need to specify it again (second one). For the first time you push your commits, Git will create a remote branch of the same name, and keep track of your local branch.
+  \begin{lstlisting}
+    git push -u origin <branch_name_or_tag_name>
+    git push
+  \end{lstlisting}
+  \item[fetch] The \verb|fetch| command downloads all the updates from the remote repo, including all remote branches, and store them in your local repository. A use example is shown below.
+  \begin{lstlisting}
+    git fetch
+  \end{lstlisting}
+  \item[pull] The \verb|pull| command is basically a \verb|fetch| command followed by a \verb|merge| command that merges the remote branch to your local branch. A use example is shown below.
+  \begin{lstlisting}
+    git pull
+  \end{lstlisting}
+  \item[branch] For the \verb|branch| command, two new parameters, \verb|r| and \verb|a| are introduced, while \verb|branch| command alone only lists all local branches, using this parameter lets Git lists all the remote branches (first one). To see all remote branches and local branches, use the parameter \verb|a| (second one).
+  \begin{lstlisting}
+    git branch -r
+    git branch -a
+  \end{lstlisting}
+\end{description}
+
+\subsection{Merging into main}
+
+As mentioned before, the \verb|main| branch usually contains the latest, up-to-date code that are ready for others to download and use. Therefore, merging your development branch into \verb|main| branch must be taken extra care. Working in a team, you should always remember that \textbf{NEVER} merge your own development branch into \verb|main| branch in your local repo. Merging your branch into main branch could be divided into the following steps:
+
+\begin{enumerate}[noitemsep]
+  \item Switch to \verb|main| branch, pull it to make sure you have the up-to-date \verb|main| branch in your local repository.
+  \item Switch your branch and try merge main branch to your branch.
+  \item Resolve any conflicts Git reported.
+  \item Test your branch throughly and fix any caught bugs or mistakes.
+  \item Commit your fix and push it.
+  \item Raise a \textit{pull request} (or \textit{PR} in short) on GitHub.
+  \item On seeing conflicts, resolve and test again.
+  \item Waiting for someone to accept your PR.
+\end{enumerate}
+
+To open a PR, click on \textit{Pull requests} and then \textit{New pull request}, as shown in \cref{fig:github5}. You will then be re-directed to the pull request setup page. Following \cref{fig:github6} to select the correct base branch (branch to be merged into, should be \verb|main|) and compare branch (your development branch). GitHub will automatically check any conflicts, if there is any, stop creating the PR, fix and test again before you create another PR. If there's no conflict, click the \textit{Create pull request} button. Finally, you will be re-directed to the page, where you'll need to fill-in some information to allow other contributors to review, this is shown in \cref{fig:github7}. On successful creation of a PR, you'll get something that looks like \cref{fig:github8}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{github5.png}
+  \caption{Creating a pull request}
+  \label{fig:github5}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{github6.png}
+  \caption{Setting up your pull request}
+  \label{fig:github6}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{github7.png}
+  \caption{Adding information for your pull request}
+  \label{fig:github7}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{github8.png}
+  \caption{A created open pull request}
+  \label{fig:github8}
+\end{figure}
+
+Depending on your codes and description, other contributors will review your PR, and decide if they want to merge it by clicking the \textit{Merge pull request}, think it needs improvement and give you some comments, or decide that your contribution is not required and close your pull request by clicking on \textit{Close pull request}.
+
+Once your PR is merged to \verb|main| branch, that means the team had accepted your contribution, and decided to use your code. While a closed pull request does not means your code is terrible, multiple reasons would lead to a closed pull request, including the functionality you developed had already be developed by some one and merged into main ahead of you, the functionality you implemented does not compliance with the software spec, or any other reasons.
+
+\section{Development Flow}
+
+Depending on the project you are working on, the work flow will be slightly different. 
+
+\subsection{Working on a personal project}
+
+If you are working on a personal project, and does not plan to open source it, this will be the simplist case, and you even don't need to use PR. A typical work flow is given below.
+
+\begin{enumerate}[noitemsep]
+  \item Create folder and initialize it with Git.
+  \item Create GitHub repo, set it to private and no license, get the URL.\item Add the repo URL to the local repo.
+  \item Start your work: \textbf{Add, commit, push frequently}.
+  \item Create a branch if your code works, but you want to try a different implementation.
+  \item Merge branch to \verb|main| locally, or discard the branch if the new implementation does not work well.
+\end{enumerate}
+
+\subsection{Working on a group project}
+
+If you are working on a group project, you are usually grant read and write permission to the repo. In this case, you should develop in your own branch, and use PR to merge your branch to \verb|main|
+
+\begin{enumerate}[noitemsep]
+  \item Clone the created project repo.
+  \item Create a new branch with a sensible name and switch to it.
+  \item Start your work: \textbf{Add, commit, push frequently}.
+  \item On completion of development and testing, create a pull request.
+  \item Request other contributors to review your work, and discuss if merge it directly or any improvements required. 
+\end{enumerate}
+
+\subsection{Contributing to an open-source project}
+
+If you want to contribute to an open-source project, you usually do not have write permission of the repo, in this case, the first thing you need to do is to \textit{fork} it. When you fork a repo, GitHub will create a repo under your account (public, and could not be changed to private) and copies the \verb|main| branch, together with its history, to the repo under your account. To fork a repo, simply click the \textit{fork} button on the upper right corner as shown in \cref{fig:github9}, and then you are re-directed to the fork page. In the page, choose your fork repo name and description, and then click \textit{fork}, a repo will then be created, as shown in \cref{fig:github10}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{github9.png}
+  \caption{Fork a repo}
+  \label{fig:github9}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{github10.png}
+  \caption{Setup the fork}
+  \label{fig:github10}
+\end{figure}
+
+Following this, if you are to contribute to an open-source project, the typical work flow is as follow.
+
+\begin{enumerate}[noitemsep]
+  \item Fork the original repo to your account.
+  \item Clone it to your local folder.
+  \item Create a new branch with sensible name and switch to it.
+  \item Start your work: \textbf{Add, commit, push frequently}.
+  \item On completion of development and testing, create a pull request to the \textbf{original} repo.
+  \item Wait patiently for merge, comments on improvement, or sadly, a rejection. 
+\end{enumerate}
+
+\end{document}

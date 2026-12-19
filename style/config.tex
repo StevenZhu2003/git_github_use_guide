@@ -1,0 +1,70 @@
+% Metadata API; legacy commands remain supported.
+\def\@moduleheader{Academic report}
+\def\reportdepartment{Department of Electrical\\and Electronic Engineering}
+\def\reportinstitution{Imperial College London}
+\def\reportcourse{Full Custom IC Design}
+\def\reportstudentid{}
+\def\reportsupervisor{}
+\def\reportlogo{assets/brand/logo.png}
+\newcommand{\coverlogoheight}[1]{\def\reportcoverlogoheight{#1}}
+\newcommand{\headerlogoheight}[1]{\def\reportheaderlogoheight{#1}}
+\newcommand{\coverlogomaxwidth}[1]{\def\reportcoverlogomaxwidth{#1}}
+\newcommand{\headerlogomaxwidth}[1]{\def\reportheaderlogomaxwidth{#1}}
+\coverlogoheight{9.32mm}
+\headerlogoheight{5.36mm}
+\coverlogomaxwidth{60mm}
+\headerlogomaxwidth{45mm}
+% Trim in graphicx order, before scaling.
+\newcommand{\logotrim}[1]{\def\reportlogotrim{#1}}
+\logotrim{0 0 0 0}
+
+\def\@titleimage{assets/cover/cover.png}
+\def\@titleimageheight{108mm}
+\newcommand{\moduleheader}[1]{\def\@moduleheader{#1}}
+\newcommand{\department}[1]{\def\reportdepartment{#1}}
+\newcommand{\institution}[1]{\def\reportinstitution{#1}}
+\newcommand{\course}[1]{\def\reportcourse{#1}}
+\newcommand{\studentid}[1]{\def\reportstudentid{#1}}
+\newcommand{\supervisor}[1]{\def\reportsupervisor{#1}}
+\newif\ifreportroundlogo
+\newcommand{\logofile}[1]{\def\reportlogo{#1}}
+\newcommand{\roundlogofile}[1]{%
+  \logofile{#1}\reportroundlogotrue
+  \coverlogoheight{20mm}\headerlogoheight{10mm}}
+% Reserve extra height above the rule without moving the text area.
+\AtBeginDocument{%
+  \ifreportroundlogo
+    \addtolength{\topmargin}{-4pt}%
+    \addtolength{\headheight}{4pt}%
+  \fi}
+\newcommand{\titleimage}[1]{\def\@titleimage{#1}}
+\newcommand{\titleimageheight}[1]{\def\@titleimageheight{#1}}
+\newif\ifreportcoverimage
+\reportcoverimagetrue
+\newif\ifreportplaceholder
+\reportplaceholdertrue
+% Set \reportplaceholderfalse for a completely blank image area.
+% Missing artwork is intentional and logged as information, not an error.
+
+
+% Optional rows: an empty value suppresses the row; existing commands remain valid.
+\newcommand{\ReportAuthor}[1]{\author{#1}}
+\newcommand{\ReportStudentNumber}[1]{\studentid{#1}}
+\newcommand{\ReportSupervisor}[1]{\supervisor{#1}}
+\newcommand{\ReportDate}[1]{\date{#1}}
+\newcommand{\ReportCourse}[1]{\course{#1}}
+\def\reportsupervisorlabel{Supervisor}
+\def\reportcourselabel{Module / Course}
+\newcommand{\ReportSupervisorLabel}[1]{\def\reportsupervisorlabel{#1}}
+\newcommand{\ReportCourseLabel}[1]{\def\reportcourselabel{#1}}
+\newif\ifreportcoursemetadata
+\reportcoursemetadatafalse
+% Set \reportcoursemetadatatrue to include course in the metadata table.
+
+% Contents page is optional; enabled by default.
+\newif\ifreportcontents
+\reportcontentstrue
+
+% Native transparency is the default. Set \reportlegacyfadetrue for the original segmented overlay.
+\newif\ifreportlegacyfade
+\reportlegacyfadefalse

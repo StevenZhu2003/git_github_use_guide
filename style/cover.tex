@@ -1,0 +1,77 @@
+% Transparent at top, opaque at bottom; the fading is an alpha mask, not a colour gradient.
+\tikzfading[name=report-cover-fade,top color=transparent!100,bottom color=transparent!0]
+
+% Cover layers: page-anchored artwork, independent identity, flowing title.
+\newsavebox{\reporttitlebox}
+\newcommand{\reportcoverart}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}
+      \clip (current page.north west) rectangle ($(current page.north east)+(0,-152mm)$);
+      \ifreportcoverimage
+        \IfFileExists{\@titleimage}{%
+          % Width is the paper width, never the text block. Proportions are retained.
+          \node[anchor=north,inner sep=0] at (current page.north)
+            {\includegraphics[width=\paperwidth]{\@titleimage}};
+        }{%
+          \PackageInfo{reportstyle}{Cover artwork unavailable; using optional placeholder}%
+          \ifreportplaceholder
+            \fill[ReportPale] (current page.north west) rectangle ($(current page.north east)+(0,-152mm)$);
+            \node[anchor=north west,text=ReportMuted,font=\sffamily\small,align=left]
+              at ($(current page.north west)+(25.4mm,-45mm)$)
+              {COVER ARTWORK\\[5pt]\footnotesize Replace assets/cover/cover.png};
+          \fi
+        }
+      \fi
+      % A continuous white fade. The image is fully white before the clip edge.
+      \ifreportlegacyfade
+        \input{style/cover-fade-legacy.tex}
+        \fill[white] ($(current page.north west)+(0,-125mm)$) rectangle ($(current page.north east)+(0,-152mm)$);
+      \else
+        % Continuous PDF transparency mask. Extend sideways to avoid edge seams.
+        \fill[white,path fading=report-cover-fade,fit fading=true]
+          ($(current page.north west)+(-1mm,-55mm)$) rectangle ($(current page.north east)+(1mm,-125mm)$);
+        % Overlap 0.2 mm where opacity is already near 100%, avoiding hairlines.
+        \fill[white] ($(current page.north west)+(0,-124.8mm)$) rectangle ($(current page.north east)+(0,-152mm)$);
+      \fi
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand{\reportcoveridentity}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % Light wash maintains contrast over a wide range of replacement images.
+    \fill[white,opacity=.80] (current page.north west) rectangle ($(current page.north east)+(0,-23mm)$);
+    \fill[white,opacity=.80,path fading=south] ($(current page.north west)+(0,-23mm)$) rectangle ($(current page.north east)+(0,-44mm)$);
+    \node[anchor=north west,inner sep=0,align=left,text=ReportInk,
+      font=\sffamily\fontsize{9}{12}\selectfont] at ($(current page.north west)+(25.4mm,-13mm)$)
+      {\reportdepartment};
+    \node[anchor=north east,inner sep=0] at ($(current page.north east)+(-25.4mm,-13mm)$)
+      {\reportlogomark{\reportcoverlogoheight}{\reportcoverlogomaxwidth}};
+  \end{tikzpicture}}
+% Empty values suppress their entire row; tabularx keeps the value column flexible.
+\newcommand{\reportmetarow}[2]{\if\relax\detokenize\expandafter{#2}\relax\else #1 & #2\\\fi}
+\newcommand{\reportcovermetadata}{%
+  {\small\setstretch{1}\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.35}%
+    \noindent\begin{tabularx}{\textwidth}{@{}>{\color{ReportMuted}}l@{\hspace{8mm}}X@{}}
+      \reportmetarow{Author}{\@author}
+      \reportmetarow{Student number}{\reportstudentid}
+      \reportmetarow{\reportsupervisorlabel}{\reportsupervisor}
+      \reportmetarow{Date}{\@date}
+      \ifreportcoursemetadata\reportmetarow{\reportcourselabel}{\reportcourse}\fi
+    \end{tabularx}\par}}
+\renewcommand{\maketitle}{%
+  \hypersetup{pageanchor=false}%
+  \begin{titlepage}
+    \setlength{\parindent}{0pt}\thispagestyle{empty}%
+    \noindent\reportcoverart\reportcoveridentity\par
+    \vspace*{118mm}
+    {\sffamily\small\color{ReportMuted}\MakeUppercase{\reportcourse}\par}
+    \vspace{4mm}
+    \sbox{\reporttitlebox}{\parbox{\textwidth}{\raggedright\color{ReportInk}\fontsize{32}{36}\selectfont\bfseries\@title}}
+    \ifdim\dimexpr\ht\reporttitlebox+\dp\reporttitlebox\relax>39mm
+      \sbox{\reporttitlebox}{\parbox{\textwidth}{\raggedright\color{ReportInk}\fontsize{25}{29}\selectfont\bfseries\@title}}
+    \fi
+    {\color{ReportInk}\usebox{\reporttitlebox}\par}
+    \vspace{5mm}{\color{ReportRule}\hrule height 0.5pt}\vspace{5mm}
+    \reportcovermetadata
+    \vfill
+  \end{titlepage}%
+  \hypersetup{pageanchor=true}}

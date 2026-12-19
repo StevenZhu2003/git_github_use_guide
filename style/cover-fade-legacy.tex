@@ -1,0 +1,8 @@
+% Optional fallback: original 140-step white-opacity overlay.
+      \foreach \i in {0,...,139} {
+        \pgfmathsetmacro{\fadeopacity}{(\i+1)/140}
+        \pgfmathsetmacro{\fadetop}{55+\i*0.5}
+        \pgfmathsetmacro{\fadebottom}{55+(\i+1)*0.5}
+        \fill[white,opacity=\fadeopacity] ($(current page.north west)+(0,-\fadetop mm)$)
+          rectangle ($(current page.north east)+(0,-\fadebottom mm)$);
+      }
