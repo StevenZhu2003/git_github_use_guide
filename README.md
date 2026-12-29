@@ -56,9 +56,13 @@ If you identify an error or believe something could be explained more clearly, f
 
 If you have just learnt how to use Git and GitHub through this guide, contributing to this repository might be a good opportunity to put what you have learnt into practice.
 
-## Licence
+## License
 
-This project is released under the MIT License. See the [LICENSE](LICENSE) file for details.
+Copyright © 2026 Steven
+
+This work is licensed under the
+[Creative Commons Attribution-ShareAlike 4.0 International License
+(CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Author
 
