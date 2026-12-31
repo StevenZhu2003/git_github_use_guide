@@ -1,0 +1,27 @@
+name: Auto-Release
+
+on:
+  push:
+    tags:
+      - 'guide_version_*'
+
+permissions:
+  contents: write
+
+jobs:
+  create_release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/*.pdf \
+            --title "$GITHUB_REF_NAME" \
+            --verify-tag \
+            --generate-notes
+            
