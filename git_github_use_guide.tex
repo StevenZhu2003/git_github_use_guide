@@ -93,13 +93,13 @@ Note that Git does not really check if your email is a real one, so putting anyt
 Git itself is very complex, you could find a complete documentation on Git at \href{https://git-scm.com/docs}{https://git-scm.com/docs}, but luckily there's not that many commands you really need to memorise. In this guide, we'll look at some specific ones.
 
 \begin{description}[noitemsep]
-  \item[N.B.] To start with Git, open a terminal and direct to your workspace (folder where you will be putting your code in). Use \verb|cd| to change directory, and use \verb|pwd| to verify your directory (both command works on Linux Bash and Windows PWSH7). While running most command in random directory is safe, some command will download files, create folders or do something else in the folder which you do not expect.
+  \item[N.B.] To start with Git, open a terminal and direct to your workspace (folder where you will be putting your code in). Use \verb|cd| to change directory, and use \verb|pwd| to verify your directory (both commands works on Linux Bash and Windows PWSH7). While running most command in random directory is safe, some command will download files, create folders or do something else in the folder which you do not expect.
 \end{description}
 
 \subsubsection{Repository related commands}
 
 \begin{description}
-  \item[init] \verb|init| is always the first command you need to run in a folder you will be coding in, the command is as follow. After calling it, Git will create a hidden folder named \verb|.git|, it is called a \textit{repository}, or \textit{repo} in short. From now on, all changes on files tracked by Git will be stored in this folder, which also means deletion of this folder (either intentional or accedental) leads to lost of all histories, please be very careful with this action.
+  \item[init] \verb|init| is always the first command you need to run in a folder you will be coding in, the command is as follow. After calling it, Git will create a hidden folder named \verb|.git|, it is called a \textit{repository}, or \textit{repo} in short. From now on, all changes on files tracked by Git will be stored in this folder, which also means deletion of this folder (either intentionally or accedentally) leads to lost of all histories, please be very careful with this action.
   \begin{lstlisting}
     git init
   \end{lstlisting}
@@ -113,15 +113,6 @@ Git itself is very complex, you could find a complete documentation on Git at \h
     git commit -m "Your_commit_message_here"
   \end{lstlisting}
 \end{description}
-
-The relationship between the coding directory, staging area and repository could be confusing. Don't worry, as it will eventually become even more confusing as more commands are introduced. Until now, \cref{fig:git4} would explain it well.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\linewidth]{git4.png}
-  \caption{Relationship between coding directory, staging area and local repository}
-  \label{fig:git4}
-\end{figure}
 
 \subsubsection{Branch and tag related commands}
 \label{sec:gitBranch}
@@ -153,6 +144,15 @@ Branch is one of the most important concept to understand, especially working in
   \end{lstlisting}
 \end{description}
 
+Till now we have covered multiple concepts, including the staging area, repository, the branch, and some commands to control them. The relationship between the three areas could be confusing. Don't worry, as it will eventually become even more confusing as more commands are introduced. Until now, \cref{fig:git4} would explain it well.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{git4.pdf}
+  \caption{Relationship between coding directory, staging area and local repository}
+  \label{fig:git4}
+\end{figure}
+
 \subsubsection{Information related commands}
 
 \begin{description}
@@ -171,6 +171,15 @@ Branch is one of the most important concept to understand, especially working in
     git log --oneline --graph --all --decorate
   \end{lstlisting}
 \end{description}
+
+At this point, we have introduced the remote repo, and the repository established in \cref{fig:git4} could be extended. A more complete version that includes the remote repository is shown in \cref{fig:git5}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{git5.pdf}
+  \caption{A more complete diagram explaning the relationship between the working directory, staging area, local repo and remote repo}
+  \label{fig:git5}
+\end{figure}
 
 \section{Introduction to GitHub}
 

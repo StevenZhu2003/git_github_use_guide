@@ -35,3 +35,6 @@
 /build/
 /Template.pdf
 /build-*.txt
+
+# Other files
+~*
